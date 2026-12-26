@@ -1,0 +1,251 @@
+question,intent
+What is machine learning?,definition
+Define overfitting.,definition
+What does TF-IDF stand for?,definition
+What is meant by photosynthesis?,definition
+What is a neural network?,definition
+What is an operating system?,definition
+Define the term inflation.,definition
+What is a hash table?,definition
+What do we mean by entropy?,definition
+What is the meaning of osmosis?,definition
+What is a primary key in a database?,definition
+Define gradient descent.,definition
+What is an algorithm?,definition
+What is a compiler?,definition
+What is the definition of velocity?,definition
+What is mitosis?,definition
+What is a vector?,definition
+What is recursion?,definition
+Define a variable in programming.,definition
+What is DNA?,definition
+What is GDP?,definition
+What is a protocol in networking?,definition
+What is an IP address?,definition
+What is a decision tree?,definition
+What does API mean?,definition
+Define cloud computing.,definition
+What is a catalyst?,definition
+What is cosine similarity?,definition
+What is democracy?,definition
+What is a prime number?,definition
+What are enzymes?,definition
+What is a cell membrane?,definition
+Define kinetic energy.,definition
+What is normalization in databases?,definition
+What is a confusion matrix?,definition
+What exactly is a firewall?,definition
+What is meant by the term opportunity cost?,definition
+Define precision in classification.,definition
+What is a stack data structure?,definition
+What does RAG mean?,definition
+What is an atom?,definition
+What is a semiconductor?,definition
+Give the definition of a function.,definition
+What is a hypothesis?,definition
+Can you define classification?,definition
+What is the meaning of bias in machine learning?,definition
+What is a thread?,definition
+What is k-nearest neighbors?,definition
+What does stemming mean?,definition
+Describe what a router is.,definition
+How does gradient descent work?,explanation
+Why does overfitting happen?,explanation
+Explain how photosynthesis works.,explanation
+How does a neural network learn?,explanation
+Why is the sky blue?,explanation
+Explain the process of mitosis.,explanation
+How does TCP ensure reliable delivery?,explanation
+Why do we normalize data before training?,explanation
+How does the Naive Bayes classifier make predictions?,explanation
+Explain why inflation reduces purchasing power.,explanation
+How does a compiler translate code?,explanation
+Why is cross validation useful?,explanation
+How do vaccines work?,explanation
+Explain how a hash table stores data.,explanation
+What happens when a process is blocked?,explanation
+Why does ice float on water?,explanation
+How does the heart pump blood?,explanation
+Explain the working of a decision tree.,explanation
+How is TF-IDF calculated?,explanation
+Why do we split data into training and test sets?,explanation
+How does encryption keep data safe?,explanation
+Explain backpropagation.,explanation
+How does KNN choose the class of a new point?,explanation
+What causes earthquakes?,explanation
+Why did the industrial revolution start in Britain?,explanation
+How does a router forward packets?,explanation
+Explain how memory paging works.,explanation
+How does natural selection lead to evolution?,explanation
+Why is the learning rate important?,explanation
+Explain the role of the mitochondria.,explanation
+How do interest rates affect inflation?,explanation
+What happens if the learning rate is too high?,explanation
+Explain why recursion needs a base case.,explanation
+How does DNS resolve a domain name?,explanation
+Why are random forests less likely to overfit?,explanation
+How do plants absorb water?,explanation
+Explain the concept of supply and demand.,explanation
+How does a transistor work?,explanation
+Why does regularization help a model?,explanation
+Walk me through how the RAG pipeline answers a question.,explanation
+How does stopword removal improve retrieval?,explanation
+Explain the greenhouse effect.,explanation
+How does the immune system fight infection?,explanation
+Why do we use stemming in text preprocessing?,explanation
+What is the reason for using cosine similarity?,explanation
+How does a binary search find an element?,explanation
+Explain how electricity flows in a circuit.,explanation
+Why does the moon have phases?,explanation
+Can you explain how boosting improves weak learners?,explanation
+Describe how the water cycle works.,explanation
+What are the types of machine learning?,list
+List the steps of the scientific method.,list
+What are the advantages of decision trees?,list
+Name the layers of the OSI model.,list
+What are the main components of a computer?,list
+List the disadvantages of KNN.,list
+What are the stages of mitosis?,list
+Give examples of supervised learning algorithms.,list
+What are the properties of a good hash function?,list
+List the applications of neural networks.,list
+What are the four types of tissues?,list
+Name three sorting algorithms.,list
+What are the steps in text preprocessing?,list
+What are the features of object oriented programming?,list
+List the causes of World War One.,list
+What are the different kinds of chemical bonds?,list
+Enumerate the phases of the software development life cycle.,list
+What are the parts of a cell?,list
+Name the planets in the solar system.,list
+What are some examples of renewable energy?,list
+List the evaluation metrics for classification.,list
+What are the main functions of an operating system?,list
+What are the characteristics of living things?,list
+Give me the steps to train a model.,list
+What are the components of a RAG system?,list
+List the benefits of cloud computing.,list
+What are the types of database keys?,list
+Which algorithms are used for classification?,list
+What are the limitations of Naive Bayes?,list
+Name the states of matter.,list
+What are the stages of the water cycle?,list
+List all the data types in Python.,list
+What are the common symptoms of the flu?,list
+What are the main sources of error in experiments?,list
+What are the steps of the RAG pipeline?,list
+List the types of operating systems.,list
+What are the factors of production?,list
+Give three examples of unsupervised learning.,list
+What are the rules of differentiation?,list
+List the key events of the French revolution.,list
+What are the hyperparameters of a random forest?,list
+Name the types of network topologies.,list
+What are the advantages and disadvantages of recursion?,list
+Which preprocessing steps are applied to the notes?,list
+What are the main types of chemical reactions?,list
+List the properties of logarithms.,list
+What are the different types of memory in a computer?,list
+What are the main parts of a flower?,list
+Mention the uses of TF-IDF.,list
+Give the list of HTTP methods.,list
+What is the difference between supervised and unsupervised learning?,comparison
+Compare classification and regression.,comparison
+TCP vs UDP,comparison
+How is mitosis different from meiosis?,comparison
+Difference between a process and a thread.,comparison
+Compare bagging and boosting.,comparison
+What distinguishes a virus from a bacterium?,comparison
+How does RAM differ from ROM?,comparison
+Precision versus recall,comparison
+Compare stack and queue.,comparison
+What is the difference between weather and climate?,comparison
+Distinguish between speed and velocity.,comparison
+Compare Python and Java.,comparison
+What are the differences between DNA and RNA?,comparison
+How is a compiler different from an interpreter?,comparison
+Contrast plant cells and animal cells.,comparison
+"Which is better, KNN or Naive Bayes?",comparison
+Difference between overfitting and underfitting,comparison
+Compare arrays and linked lists.,comparison
+Mean vs median vs mode,comparison
+How do primary keys and foreign keys differ?,comparison
+What separates a democracy from a monarchy?,comparison
+Compare series and parallel circuits.,comparison
+What is the difference between an acid and a base?,comparison
+Similarities and differences between HTTP and HTTPS,comparison
+Compare random forest with a single decision tree.,comparison
+How does stemming compare to lemmatization?,comparison
+Inflation versus deflation,comparison
+Compare the CPU and the GPU.,comparison
+What is the difference between a list and a tuple in Python?,comparison
+Differentiate between mass and weight.,comparison
+Compare TF-IDF and bag of words.,comparison
+Is a router the same as a switch?,comparison
+How are prokaryotes and eukaryotes different?,comparison
+Compare renewable and non renewable energy.,comparison
+SQL vs NoSQL databases,comparison
+Difference between linear and logistic regression.,comparison
+How do aerobic and anaerobic respiration differ?,comparison
+Compare the advantages of SVM and KNN.,comparison
+What is the difference between a hub and a switch?,comparison
+Compare the French and American revolutions.,comparison
+Distinguish between conduction and convection.,comparison
+What's the difference between training data and test data?,comparison
+Compare static and dynamic memory allocation.,comparison
+How is an ionic bond different from a covalent bond?,comparison
+Microeconomics vs macroeconomics,comparison
+Compare stocks and bonds.,comparison
+How does Naive Bayes differ from logistic regression?,comparison
+What is the difference between AI and machine learning?,comparison
+Contrast monopoly and perfect competition.,comparison
+Summarize the lecture notes.,summary
+Give me an overview of chapter 3.,summary
+What are the key points of this lecture?,summary
+Summarise the section on neural networks.,summary
+Can you give a brief summary of the document?,summary
+What is this document about?,summary
+Give me the main ideas of the notes on photosynthesis.,summary
+Recap what we learned about databases.,summary
+TL;DR of the notes,summary
+Provide a short summary of week 4.,summary
+What are the main takeaways from the reading?,summary
+Summarize everything about decision trees.,summary
+Briefly describe what the notes cover.,summary
+Give an outline of the topic.,summary
+What's the gist of this chapter?,summary
+Can you summarize the key concepts of machine learning in these notes?,summary
+Summarize the lecture on cell biology.,summary
+Give me a quick overview of the course material.,summary
+What are the highlights of chapter 2?,summary
+Write a summary of the sources.,summary
+Condense the notes on evolution into a few sentences.,summary
+Overview of the operating systems unit,summary
+What topics does this PDF cover?,summary
+Sum up the main arguments of the article.,summary
+I need a short summary for revision.,summary
+Give a high level summary of the networking notes.,summary
+Summarise the important points about inflation.,summary
+What is covered in lecture 5?,summary
+Can you give me the big picture of this topic?,summary
+Provide an executive summary of the report.,summary
+Summarize the uploaded material.,summary
+Give me a revision summary of these notes.,summary
+Shorten this chapter into key points.,summary
+What are the essential points I should remember?,summary
+Review the main points of the lesson.,summary
+Recap the last lecture.,summary
+Summarize the history notes.,summary
+Give me a summary of the notes about the French revolution.,summary
+What does the second source talk about?,summary
+Briefly summarize the evaluation metrics section.,summary
+"In short, what is this lecture about?",summary
+Overview of everything in my notes,summary
+Can you sum up chapter one?,summary
+Main points of the RAG lecture please,summary
+Make a summary of the physics notes.,summary
+Give me a one paragraph summary.,summary
+What are the core ideas in the document?,summary
+Summarize the article in five sentences.,summary
+Quick summary of the reading please,summary
+What should I know from this chapter?,summary

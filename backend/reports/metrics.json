@@ -1,0 +1,69 @@
+{
+  "model": "Multinomial Naive Bayes (bag of words, 1-2 word n-grams)",
+  "dataset_size": 250,
+  "train_size": 200,
+  "test_size": 50,
+  "alpha": 0.3,
+  "cv_accuracy": 0.83,
+  "test_accuracy": 0.94,
+  "per_class_f1": {
+    "definition": 0.9,
+    "explanation": 0.947,
+    "list": 0.909,
+    "comparison": 1.0,
+    "summary": 0.947
+  },
+  "top_words": {
+    "comparison": [
+      "and",
+      "between",
+      "compare",
+      "is",
+      "the",
+      "what",
+      "difference between",
+      "difference"
+    ],
+    "definition": [
+      "what",
+      "is",
+      "what is",
+      "in",
+      "define",
+      "the",
+      "is an",
+      "an"
+    ],
+    "explanation": [
+      "how",
+      "the",
+      "does",
+      "how does",
+      "explain",
+      "why",
+      "is",
+      "explain how"
+    ],
+    "list": [
+      "the",
+      "of",
+      "are",
+      "what are",
+      "what",
+      "are the",
+      "list",
+      "of the"
+    ],
+    "summary": [
+      "the",
+      "of",
+      "of the",
+      "what",
+      "notes",
+      "summary",
+      "summary of",
+      "give"
+    ]
+  },
+  "vocabulary_size": 1335
+}

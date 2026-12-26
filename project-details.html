@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project guide for AskMyNotes: architecture, AI and retrieval pipeline, API, setup, and local run instructions.">
+  <meta name="theme-color" content="#101c2c">
+  <title>AskMyNotes — Project Guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172436;
+      --muted: #647386;
+      --line: #dce4ec;
+      --paper: #f5f7fa;
+      --surface: #fff;
+      --navy: #101c2c;
+      --blue: #2b67d1;
+      --mint: #c9f2df;
+      --green: #157052;
+      --amber: #fff0cf;
+      --code: #101b29;
+      --shadow: 0 18px 48px rgb(16 28 44 / 8%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.65; }
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #174ca9; }
+    .topbar { height: 66px; padding: 0 clamp(20px, 5vw, 76px); display: flex; align-items: center; justify-content: space-between; background: var(--navy); color: #f7f9fc; }
+    .brand { display: flex; gap: 11px; align-items: center; font-weight: 720; letter-spacing: -.02em; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; color: var(--navy); background: var(--mint); font-weight: 850; }
+    .top-note { color: #b6c2d0; font-size: .83rem; }
+    .layout { max-width: 1440px; margin: auto; padding: 34px clamp(18px, 4vw, 62px) 90px; display: grid; grid-template-columns: 220px minmax(0, 860px); gap: clamp(30px, 5vw, 76px); align-items: start; }
+    aside { position: sticky; top: 24px; padding: 18px 0; max-height: calc(100vh - 48px); overflow: auto; }
+    .nav-label { padding: 0 12px; color: #8a97a7; font-size: .7rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    nav { display: grid; gap: 4px; margin-top: 13px; }
+    nav a { padding: 8px 12px; color: #536175; text-decoration: none; font-size: .88rem; border-radius: 8px; }
+    nav a:hover, nav a:focus-visible { background: white; color: var(--blue); outline: none; }
+    main { min-width: 0; }
+    .hero { position: relative; overflow: hidden; padding: clamp(30px, 5vw, 56px); color: white; background: var(--navy); border-radius: 22px; box-shadow: var(--shadow); }
+    .hero::after { position: absolute; width: 290px; height: 290px; right: -120px; top: -135px; content: ""; border-radius: 50%; border: 1px solid rgb(201 242 223 / 23%); box-shadow: 0 0 0 33px rgb(201 242 223 / 5%), 0 0 0 68px rgb(201 242 223 / 4%); }
+    .eyebrow { color: var(--mint); font-weight: 750; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { max-width: 660px; margin: 15px 0 14px; font-size: clamp(2.45rem, 5vw, 4.5rem); letter-spacing: -.065em; line-height: .99; }
+    .hero p { max-width: 640px; margin: 0; color: #c5d0dc; font-size: 1.05rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 0 15px; border-radius: 8px; background: var(--mint); color: #13382e; font-size: .87rem; font-weight: 750; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); background: #dff9ec; color: #13382e; }
+    .button.secondary { color: #ecf2f8; background: rgb(255 255 255 / 9%); border: 1px solid rgb(255 255 255 / 17%); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+    .stat { padding: 15px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .stat strong { display: block; font-size: 1.22rem; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); font-size: .78rem; }
+    section { margin-top: 48px; scroll-margin-top: 22px; }
+    .section-head { margin-bottom: 18px; }
+    .section-head .eyebrow { color: var(--blue); }
+    h2 { margin: 6px 0 8px; font-size: clamp(1.7rem, 3vw, 2.25rem); letter-spacing: -.045em; line-height: 1.15; }
+    h3 { margin: 0 0 8px; font-size: 1.05rem; letter-spacing: -.02em; }
+    p { margin: 0 0 12px; }
+    .lead { max-width: 740px; color: var(--muted); }
+    .grid { display: grid; gap: 14px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 4px 16px rgb(16 28 44 / 3%); }
+    .card p, .card li { color: var(--muted); font-size: .92rem; }
+    .icon { width: 34px; height: 34px; display: grid; place-items: center; margin-bottom: 13px; border-radius: 10px; background: #edf3ff; color: var(--blue); font-size: 1rem; font-weight: 800; }
+    .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; background: #edf3ff; color: #285db6; font-size: .73rem; font-weight: 750; }
+    .callout { padding: 17px 19px; border: 1px solid #bce6d3; border-radius: 12px; background: #eaf8f1; color: #25513e; }
+    .callout strong { color: #15583d; }
+    .callout.warning { border-color: #efdbad; background: var(--amber); color: #654d1c; }
+    .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: flow; }
+    .step { position: relative; min-height: 145px; padding: 17px 14px; background: white; border: 1px solid var(--line); border-radius: 12px; counter-increment: flow; }
+    .step::before { content: "0" counter(flow); display: block; margin-bottom: 13px; color: var(--blue); font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
+    .step:not(:last-child)::after { position: absolute; right: -12px; top: 24px; z-index: 1; content: "›"; display: grid; place-items: center; width: 22px; height: 22px; background: var(--paper); color: var(--blue); font-size: 1.35rem; }
+    .step strong { display: block; margin-bottom: 5px; font-size: .9rem; }
+    .step span { color: var(--muted); font-size: .78rem; line-height: 1.45; }
+    .code-wrap { overflow: hidden; border-radius: 13px; background: var(--code); box-shadow: var(--shadow); }
+    .code-title { display: flex; align-items: center; justify-content: space-between; padding: 12px 17px; color: #c5d0dc; background: #172638; font-size: .78rem; }
+    pre { overflow-x: auto; margin: 0; padding: 19px; color: #e0e9f2; font: .83rem/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    :not(pre) > code { padding: 2px 5px; border-radius: 5px; background: #edf1f6; color: #34445a; font-size: .87em; }
+    .table-wrap { overflow-x: auto; background: white; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .87rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: #536175; background: #f8fafc; font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { white-space: nowrap; }
+    .tree { margin: 0; padding: 19px; overflow-x: auto; color: #e4edf7; background: var(--code); border-radius: 13px; font: .83rem/1.8 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tree .dim { color: #91a1b4; }
+    .tree .folder { color: #b9d5ff; }
+    .tree .file { color: #d5efdc; }
+    .small { color: var(--muted); font-size: .84rem; }
+    details { padding: 15px 17px; background: white; border: 1px solid var(--line); border-radius: 11px; }
+    details + details { margin-top: 9px; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
+    .footer { margin-top: 52px; padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; gap: 14px; }
+      aside { position: static; max-height: none; padding: 0; }
+      nav { display: flex; gap: 5px; overflow-x: auto; padding: 0 0 7px; }
+      nav a { flex: 0 0 auto; background: white; }
+      .nav-label { display: none; }
+    }
+    @media (max-width: 650px) {
+      .topbar { height: 58px; }
+      .top-note { display: none; }
+      .layout { padding-top: 18px; }
+      .hero { border-radius: 16px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid.two, .grid.three { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .step { min-height: auto; }
+      .step:not(:last-child)::after { content: "⌄"; top: auto; right: 15px; bottom: -16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">A</span><span>AskMyNotes <span style="color:#9eafc2;font-weight:500">/ Project guide</span></span></div>
+    <span class="top-note">Local-first study assistant · React + Flask</span>
+  </header>
+  <div class="layout">
+    <aside aria-label="Page contents">
+      <div class="nav-label">On this page</div>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#features">What it does</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#pipeline">Answer pipeline</a>
+        <a href="#models">Models &amp; data</a>
+        <a href="#api">API reference</a>
+        <a href="#structure">Project structure</a>
+        <a href="#run">Run locally</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#limits">Limits &amp; privacy</a>
+      </nav>
+    </aside>
+    <main>
+      <header class="hero" id="overview">
+        <div class="eyebrow">A transparent study workspace</div>
+        <h1>Your lecture notes, ready to study.</h1>
+        <p>AskMyNotes is a local web app for chatting with lecture notes. It retrieves passages from the student's own material, builds extractive answers with page citations, and creates practical revision tools—without calling a hosted language model.</p>
+        <div class="hero-actions">
+          <a class="button" href="#run">Run the project</a>
+          <a class="button secondary" href="#pipeline">Explore the pipeline</a>
+        </div>
+      </header>
+      <div class="stats" aria-label="Project at a glance">
+        <div class="stat"><strong>React + Vite</strong><span>Browser interface</span></div>
+        <div class="stat"><strong>Flask</strong><span>Local JSON API</span></div>
+        <div class="stat"><strong>TF-IDF + KNN</strong><span>Note retrieval</span></div>
+        <div class="stat"><strong>Naive Bayes</strong><span>Question intent</span></div>
+      </div>
+
+      <section id="features">
+        <div class="section-head"><div class="eyebrow">01 / Capabilities</div><h2>Study from your own sources</h2><p class="lead">The app keeps the source material visible and gives the student a way to inspect why an answer was produced.</p></div>
+        <div class="grid three">
+          <article class="card"><div class="icon" aria-hidden="true">↗</div><h3>Ask with citations</h3><p>Upload PDF, TXT or Markdown notes, ask a question, then open a cited source passage at its page.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">▤</div><h3>Review workspace</h3><p>Generate a short summary, suggested questions, a structured study guide, and a multiple-choice quiz from selected notes.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">◎</div><h3>Visible reasoning</h3><p>Inspect question type, confidence, retrieved passages and similarity scores in the “How it works” view.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">▣</div><h3>Source controls</h3><p>Load the included sample notes, select which sources are in scope, open pages in the reader, or remove a source.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">⌂</div><h3>Runs locally</h3><p>The API and UI run on the same computer. After dependencies are installed, the app does not need external AI services or API keys.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">✓</div><h3>Grounded by design</h3><p>Answer sentences are selected from the notes. When grounding checks fail, the system returns a “not found in your notes” response.</p></article>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <div class="section-head"><div class="eyebrow">02 / Architecture</div><h2>Two local services, one browser UI</h2><p class="lead">Vite serves the React development app. Its <code>/api</code> proxy forwards requests to Flask, which owns ingestion, retrieval, model inference and local persistence.</p></div>
+        <div class="grid two">
+          <article class="card"><span class="pill">Frontend · port 5173</span><h3 style="margin-top:12px">React interface</h3><p>Three main areas—Sources, Chat and Studio—plus a source-page reader. The frontend calls the backend through <code>frontend/src/api.js</code>.</p><p class="small">Vite config: <code>frontend/vite.config.js</code> proxies <code>/api</code> to <code>http://127.0.0.1:5050</code>.</p></article>
+          <article class="card"><span class="pill">Backend · port 5050</span><h3 style="margin-top:12px">Flask service</h3><p>Accepts source uploads, maintains the note index, classifies questions, returns cited results and exposes study tools and model metrics.</p><p class="small">The Flask server binds to <code>127.0.0.1</code> with debug mode disabled.</p></article>
+        </div>
+        <div class="callout" style="margin-top:14px"><strong>Request path:</strong> browser component → frontend API helper → Vite proxy → Flask route → retrieval/study logic → JSON response → rendered answer and citations.</div>
+      </section>
+
+      <section id="pipeline">
+        <div class="section-head"><div class="eyebrow">03 / Answer pipeline</div><h2>From uploaded page to cited response</h2><p class="lead">The pipeline is intentionally small enough to inspect and explain step by step.</p></div>
+        <div class="flow" aria-label="Question answering steps">
+          <div class="step"><strong>Read &amp; clean</strong><span>Extract PDF page text or split TXT/MD text into page-like sections; clean whitespace and sentence boundaries.</span></div>
+          <div class="step"><strong>Chunk</strong><span>Group sentences into chunks of about 80 words, keeping one sentence of overlap. Each chunk retains source and page identifiers.</span></div>
+          <div class="step"><strong>Retrieve</strong><span>Build TF-IDF unigram/bigram vectors; cosine-distance k-Nearest Neighbours selects up to four relevant chunks.</span></div>
+          <div class="step"><strong>Check &amp; classify</strong><span>Check similarity and question keywords against page text. Naive Bayes predicts the requested answer shape.</span></div>
+          <div class="step"><strong>Compose &amp; cite</strong><span>Choose matching sentences or bullets from notes and attach source/page references that open the reader.</span></div>
+        </div>
+        <div class="grid two" style="margin-top:14px">
+          <article class="card"><h3>Grounding checks</h3><p>Retrieval uses cosine similarity (similarity = 1 − cosine distance). Results below the configured threshold are discarded. The question's content keywords must also occur on the candidate page; for questions with at least four keywords, one missing keyword is allowed. If no chunks pass, the response declines to answer from the notes.</p></article>
+          <article class="card"><h3>Answer shapes</h3><p><strong>Definition:</strong> a defining sentence and related follow-up. <strong>Explanation:</strong> a connected short paragraph. <strong>List:</strong> detected note items or selected sentences as bullets. <strong>Comparison:</strong> separate evidence blocks for each side. <strong>Summary:</strong> central sentences ranked around a TF-IDF centroid.</p></article>
+        </div>
+      </section>
+
+      <section id="models">
+        <div class="section-head"><div class="eyebrow">04 / Models &amp; data</div><h2>Classic ML, no generative model</h2><p class="lead">Retrieval and intent classification solve different tasks. Neither system writes new factual content.</p></div>
+        <div class="grid two">
+          <article class="card"><h3>Retriever: TF-IDF + KNN</h3><p>Preprocessed note chunks are represented with TF-IDF, including one- and two-word n-grams. A brute-force nearest-neighbour index with cosine distance ranks chunks. The default retrieval count is four; results are then filtered by grounding rules.</p></article>
+          <article class="card"><h3>Intent model: Multinomial Naive Bayes</h3><p>A CountVectorizer with one- and two-word n-grams feeds a Multinomial Naive Bayes classifier. It predicts one of five response styles: <code>definition</code>, <code>explanation</code>, <code>list</code>, <code>comparison</code> or <code>summary</code>.</p></article>
+          <article class="card"><h3>Training and evaluation</h3><p><code>backend/data/questions.csv</code> contains 250 hand-written labeled questions, 50 in each class. Training uses a stratified 80/20 split, five-fold cross-validation to choose smoothing alpha, and reports a held-out test score. The final model is refit on all examples.</p><p class="small">Metrics and generated EDA/evaluation charts are stored under <code>backend/reports/</code>; the app exposes metric data through <code>GET /api/model</code>.</p></article>
+          <article class="card"><h3>Study tools</h3><p>Summaries use sentences central to the TF-IDF centroid; the glossary looks for definition-like sentences; suggested questions are built from detected terms and checked against retrieval; quizzes turn definition sentences into fill-in-the-blank questions with note-derived distractors.</p></article>
+        </div>
+        <div class="callout warning" style="margin-top:14px"><strong>Interpret evaluation carefully:</strong> the intent dataset is small and manually authored for this project. Its test score is a demonstration metric, not evidence of performance on a broad real-world question population.</div>
+      </section>
+
+      <section id="api">
+        <div class="section-head"><div class="eyebrow">05 / HTTP API</div><h2>Backend route reference</h2><p class="lead">The browser reaches these endpoints through the Vite <code>/api</code> proxy. JSON routes accept and return JSON unless the route handles file upload.</p></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Method</th><th>Route</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET</code></td><td><code>/api/sources</code></td><td>List sources currently in the library.</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/sources</code></td><td>Upload one or more PDF, TXT or MD files using multipart field <code>files</code>.</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/sources/sample</code></td><td>Add the bundled sample notes that are not already loaded.</td></tr>
+            <tr><td><code>DELETE</code></td><td><code>/api/sources/&lt;id&gt;</code></td><td>Remove a source and rebuild the in-memory retrieval index.</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/sources/&lt;id&gt;/pages/&lt;n&gt;</code></td><td>Return one source page as reader-ready sentences.</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/ask</code></td><td>Classify a question, retrieve and ground passages, then return an extractive cited response.</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/summary</code></td><td>Return cited summary sentences and key terms for selected sources.</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/questions</code></td><td>Suggest questions answerable from selected notes.</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/study-guide</code></td><td>Return overview, key terms, per-source points and review answers.</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/quiz</code></td><td>Generate a six-question multiple-choice quiz where source definitions allow it.</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/model</code></td><td>Return model evaluation metrics, library counts and retriever description.</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/reports/&lt;file&gt;</code></td><td>Serve an EDA or evaluation chart generated by model training.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small" style="margin-top:10px">Study-tool POST bodies may include <code>{ "source_ids": ["…"] }</code>. An omitted or empty source selection means use all available sources.</p>
+      </section>
+
+      <section id="structure">
+        <div class="section-head"><div class="eyebrow">06 / Code map</div><h2>Where the project lives</h2><p class="lead">The repository separates model and ingestion logic from the browser app.</p></div>
+        <pre class="tree" aria-label="Project directory tree"><span class="folder">ai-project2/</span>
+├── <span class="file">project-details.html</span>  <span class="dim"># this guide</span>
+├── <span class="file">PRODUCT.md</span>              <span class="dim"># product goals, users, constraints</span>
+├── <span class="folder">backend/</span>
+│   ├── <span class="file">app.py</span>                 <span class="dim"># Flask app and HTTP routes</span>
+│   ├── <span class="file">preprocessing.py</span>      <span class="dim"># cleaning, tokenization, chunking</span>
+│   ├── <span class="file">rag.py</span>                 <span class="dim"># note library, retrieval, grounded answers</span>
+│   ├── <span class="file">study_tools.py</span>         <span class="dim"># summary, glossary, guide, quiz</span>
+│   ├── <span class="file">train_model.py</span>         <span class="dim"># EDA, training, evaluation artifacts</span>
+│   ├── <span class="file">requirements.txt</span>      <span class="dim"># Python dependencies</span>
+│   ├── <span class="folder">data/questions.csv</span>    <span class="dim"># hand-written intent examples</span>
+│   ├── <span class="folder">models/</span>               <span class="dim"># trained intent classifier</span>
+│   ├── <span class="folder">reports/</span>              <span class="dim"># metrics and generated charts</span>
+│   ├── <span class="folder">notebooks/</span>            <span class="dim"># optional project notebooks (currently empty)</span>
+│   ├── <span class="folder">sample_notes/</span>         <span class="dim"># example notes for demos</span>
+│   └── <span class="folder">storage/</span>              <span class="dim"># local library state (ignored by Git)</span>
+└── <span class="folder">frontend/</span>
+    ├── <span class="file">package.json</span>           <span class="dim"># scripts and JS dependencies</span>
+    ├── <span class="file">vite.config.js</span>         <span class="dim"># React plugin and API proxy</span>
+    └── <span class="folder">src/</span>
+        ├── <span class="file">App.jsx</span>              <span class="dim"># app state and panel layout</span>
+        ├── <span class="file">api.js</span>              <span class="dim"># frontend HTTP helper</span>
+        ├── <span class="file">format.js</span>            <span class="dim"># shared formatting helpers</span>
+        ├── <span class="file">styles.css</span>           <span class="dim"># app styling</span>
+        └── <span class="folder">components/</span>
+          ├── <span class="file">SourcesRail.jsx</span>   <span class="dim"># upload and source selection</span>
+          ├── <span class="file">Chat.jsx</span>          <span class="dim"># conversation and suggested prompts</span>
+          ├── <span class="file">Answer.jsx</span>        <span class="dim"># answer and citation display</span>
+          ├── <span class="file">HowItWorks.jsx</span>    <span class="dim"># retrieval/classification details</span>
+          ├── <span class="file">SourceReader.jsx</span>  <span class="dim"># cited source-page viewer</span>
+          ├── <span class="file">Studio.jsx</span>        <span class="dim"># study tools and model info</span>
+          ├── <span class="file">StudyGuide.jsx</span>    <span class="dim"># structured guide display</span>
+          ├── <span class="file">Quiz.jsx</span>          <span class="dim"># interactive quiz</span>
+          ├── <span class="file">CatalogCard.jsx</span>   <span class="dim"># source/catalog presentation</span>
+          └── <span class="file">shared.jsx</span>        <span class="dim"># reusable UI pieces</span></pre>
+      </section>
+
+      <section id="run">
+        <div class="section-head"><div class="eyebrow">07 / Start here</div><h2>Run AskMyNotes locally</h2><p class="lead">Use two terminals: one for Flask and another for Vite. Tested project requirements are Python 3.10+ and Node.js 18+ with npm.</p></div>
+        <div class="grid two">
+          <article class="card"><h3>1. Prepare the backend</h3><p>From the project root, create a virtual environment and install the listed dependencies:</p>
+            <div class="code-wrap"><div class="code-title"><span>Linux / macOS</span><span>Terminal 1</span></div><pre><code>cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python app.py</code></pre></div>
+            <p class="small" style="margin-top:12px">Keep this terminal open. Flask should be available at <code>http://127.0.0.1:5050</code>. If the trained model file is absent, startup trains it automatically.</p>
+          </article>
+          <article class="card"><h3>2. Start the frontend</h3><p>Open a second terminal at the project root, install JavaScript packages, and start Vite:</p>
+            <div class="code-wrap"><div class="code-title"><span>Linux / macOS</span><span>Terminal 2</span></div><pre><code>cd frontend
+npm install
+npm run dev</code></pre></div>
+            <p class="small" style="margin-top:12px">Open the local address printed by Vite (normally <code>http://localhost:5173</code>). Vite forwards API calls to the Flask service.</p>
+          </article>
+        </div>
+        <details style="margin-top:14px"><summary>Windows PowerShell commands</summary><p>In terminal 1: <code>cd backend</code>, <code>py -3 -m venv .venv</code>, <code>.\.venv\Scripts\Activate.ps1</code>, <code>python -m pip install --upgrade pip</code>, <code>pip install -r requirements.txt</code>, then <code>python app.py</code>. In terminal 2, from the project root: <code>cd frontend</code>, <code>npm install</code>, <code>npm run dev</code>.</p></details>
+        <details><summary>Retrain the question-type model</summary><p>Activate the backend virtual environment, change to <code>backend</code>, then run <code>python train_model.py</code>. This regenerates the classifier in <code>backend/models/</code>, evaluation metrics and charts in <code>backend/reports/</code>.</p></details>
+        <details><summary>Production frontend build check</summary><p>From <code>frontend/</code>, run <code>npm run build</code>. Vite writes the static bundle into <code>frontend/dist/</code>. The Flask API still needs to be served separately and the frontend host must be configured to route <code>/api</code> to it; the included proxy is for Vite development.</p></details>
+      </section>
+
+      <section id="troubleshooting">
+        <div class="section-head"><div class="eyebrow">08 / Help</div><h2>Common setup issues</h2></div>
+        <details><summary>The page loads but says it cannot reach the server</summary><p>Confirm the Flask terminal is still running at port 5050 and the frontend was started with <code>npm run dev</code>. The development proxy expects the backend at <code>127.0.0.1:5050</code>.</p></details>
+        <details><summary>Python reports a missing package</summary><p>Activate the virtual environment created in <code>backend/</code>, then run <code>pip install -r requirements.txt</code> from that directory. Check that the selected Python is 3.10 or newer.</p></details>
+        <details><summary>An uploaded PDF has no readable text</summary><p>The app extracts embedded text from PDFs; scanned/image-only PDFs are not OCR-processed. Use a text-based PDF or convert the notes to TXT/Markdown first. Upload requests are limited to 30 MB by Flask.</p></details>
+        <details><summary>The quiz has fewer than six questions</summary><p>Quiz generation depends on clear definition-style sentences and enough distinct terms for distractor options. Add notes with more explicit definitions and try again.</p></details>
+      </section>
+
+      <section id="limits">
+        <div class="section-head"><div class="eyebrow">09 / Honest boundaries</div><h2>What this project does—and does not—do</h2></div>
+        <div class="grid two">
+          <article class="card"><h3>Current limitations</h3><ul>
+            <li>No large language model, OCR, or external AI service.</li>
+            <li>Extractive answers can be incomplete or awkward if source sentences are unclear.</li>
+            <li>Question classifier training data is small, balanced, and hand-written.</li>
+            <li>Text and Markdown are divided into approximate page-sized sections; original page numbers are preserved for PDFs.</li>
+            <li>Quiz generation requires definition-like text and a sufficiently large glossary.</li>
+          </ul></article>
+          <article class="card"><h3>Local data and security</h3><p>Uploaded notes and the library index are stored locally under <code>backend/storage/</code>; that directory is excluded from Git. The app binds to loopback by default and has no authentication or production deployment hardening.</p><p><strong>Use with local study material only.</strong> Do not expose the Flask development service to an untrusted network without adding appropriate access controls, upload protections and deployment configuration.</p></article>
+        </div>
+      </section>
+      <footer class="footer">AskMyNotes project guide · Intended for local development and project demonstration. Sample lecture notes are demo material; the intent dataset is hand-written for this project.</footer>
+    </main>
+  </div>
+</body>
+</html>
